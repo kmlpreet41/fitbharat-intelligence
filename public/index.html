@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FitBharat — India Run Intelligence Map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="style.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <canvas id="bg-canvas"></canvas>
+
+   
+    <nav>
+      <div class="nav-brand">
+        <span>🗺️</span>
+        <span><span class="brand-pill">FitBharat</span> Intelligence</span>
+      </div>
+      <div class="nav-live">
+        <div class="live-dot"></div>
+        LIVE · AI POWERED
+      </div>
+      <div class="nav-stats">
+        <div class="nav-stat">
+          <div class="nav-stat-v" id="nav-runners">38.4L</div>
+          <div class="nav-stat-l">Runners Today</div>
+        </div>
+        <div class="nav-stat">
+          <div class="nav-stat-v" style="color: var(--teal)" id="nav-km">
+            1.28B
+          </div>
+          <div class="nav-stat-l">KM This Month</div>
+        </div>
+        <div class="nav-stat">
+          <div class="nav-stat-v" style="color: var(--blue)">36</div>
+          <div class="nav-stat-l">Active States</div>
+        </div>
+      </div>
+    </nav>
+
+   
+    <div class="hero fade-in">
+      <div class="hero-tag">🤖 Real AI · Data & AI Challenge · INDIA RUNS</div>
+      <h1>India's Fitness<br /><span class="accent">Intelligence Map</span></h1>
+      <p class="hero-sub">
+        Click any state to get real AI-powered insights — fitness trends,
+        predictions & health recommendations powered by Claude AI.
+      </p>
+    </div>
+
+    <div class="main">
+     
+      <div class="map-container fade-in">
+        <div class="map-header">
+          <div class="map-title">🗺️ State Fitness Heat Map</div>
+          <div class="map-legend">
+            <span style="color: #ef4444; font-size: 10px">Low</span>
+            <div class="legend-bar"></div>
+            <span style="color: #22c55e; font-size: 10px">High</span>
+            <span style="margin-left: 8px; font-size: 10px; color: var(--muted)"
+              >Fitness Score</span
+            >
+          </div>
+        </div>
+        <div class="map-wrap">
+          <div id="map-tooltip">
+            <div class="tt-name" id="tt-name">—</div>
+            <div class="tt-row">
+              <span>Fitness Score</span
+              ><span class="tt-val" id="tt-score">—</span>
+            </div>
+            <div class="tt-row">
+              <span>Daily Runners</span
+              ><span class="tt-val" id="tt-runners">—</span>
+            </div>
+            <div class="tt-row">
+              <span>Trend</span><span class="tt-val" id="tt-trend">—</span>
+            </div>
+          </div>
+
+        
+          <svg
+            id="india-svg"
+            viewBox="0 0 560 640"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <radialGradient id="mapbg" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="rgba(255,107,26,.06)" />
+                <stop offset="100%" stop-color="rgba(3,7,14,0)" />
+              </radialGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <ellipse cx="280" cy="330" rx="200" ry="270" fill="url(#mapbg)" />
+
+            
+            <polygon
+              class="state-path"
+              id="s-jk"
+              points="132,22 200,14 252,20 272,34 262,65 238,80 200,84 165,80 138,58"
+              data-state="Jammu &amp; Kashmir"
+            />
+          
+            <polygon
+              class="state-path"
+              id="s-hp"
+              points="200,84 238,80 250,95 244,114 215,118 200,105"
+              data-state="Himachal Pradesh"
+            />
+            
+            <polygon
+              class="state-path"
+              id="s-pb"
+              points="160,80 200,84 200,105 184,122 160,124 148,105"
+              data-state="Punjab &amp; Haryana"
+            />
+           
+            <polygon
+              class="state-path"
+              id="s-dl"
+              points="180,122 196,120 198,134 182,136"
+              data-state="Delhi"
+            />
+          
+            <polygon
+              class="state-path"
+              id="s-uk"
+              points="200,105 244,114 254,130 238,145 212,140 200,122"
+              data-state="Uttarakhand"
+            />
+            
+            <polygon
+              class="state-path"
+              id="s-up"
+              points="182,136 212,140 238,145 272,158 294,180 284,212 255,220 228,218 195,203 180,180 182,155"
+              data-state="Uttar Pradesh"
+            />
+            
+            <polygon
+              class="state-path"
+              id="s-rj"
+              points="72,112 148,105 160,124 162,155 165,214 150,252 108,260 66,238 54,195 58,150"
+              data-state="Rajasthan"
+            />
+           
+            <polygon
+              class="state-path"
+              id="s-gj"
+              points="62,240 108,260 118,295 104,332 74,345 50,318 45,278 52,255"
+              data-state="Gujarat"
+            />
+           
+            <polygon
+              class="state-path"
+              id="s-mp"
+              points="180,180 228,218 255,220 288,212 322,224 332,265 310,288 272,295 238,290 198,275 174,250 162,214"
+              data-state="Madhya Pradesh"
+            />
+            
+            <polygon
+              class="state-path"
+              id="s-mh"
+              points="108,260 150,252 174,250 198,275 238,290 242,322 225,352 198,370 168,374 130,358 108,330 118,295"
+              data-state="Maharashtra"
+            />
+            
+            <polygon
+              class="state-path"
+              id="s-ga"
+              points="116,374 130,370 134,384 120,388"
+              data-state="Goa"
+            />
+            
+            <polygon
+              class="state-path"
+              id="s-ka"
+              points="130,358 168,374 198,370 220,384 226,425 210,455 182,464 156,460 130,436 118,405 120,388 130,374"
+              data-state="Karnataka"
+            />
+           
+            <polygon
+              class="state-path"
+              id="s-kl"
+              points="156,460 182,464 188,495 178,530 162,550 148,534 145,502"
+              data-state="Kerala"
+            />
+            
+            <polygon
+              class="state-path"
+              id="s-tn"
+              points="182,464 210,455 226,468 234,504 228,538 212,564 190,568 170,558 162,550 178,530 188,495"
+              data-state="Tamil Nadu"
+            />
+           
+            <polygon
+              class="state-path"
+              id="s-ap"
+              points="220,384 255,380 284,390 298,426 288,460 265,474 242,474 226,468 210,455 226,425"
+              data-state="Andhra Pradesh"
+            />
+            
+            <polygon
+              class="state-path"
+              id="s-tg"
+              points="238,290 272,295 310,288 320,325 306,360 280,374 255,380 220,384 225,352 242,322"
+              data-state="Telangana"
+            />
+            
+            <polygon
+              class="state-path"
+              id="s-cg"
+              points="288,212 332,218 352,232 355,268 340,295 310,288 322,265 322,224"
+              data-state="Chhattisgarh"
+            />
+          
+            <polygon
+              class="state-path"
+              id="s-od"
+              points="310,288 352,282 380,292 390,328 374,360 346,370 318,358 298,330 296,310"
+              data-state="Odisha"
+            />
+            <polygon
+              class="state-path"
+              id="s-jh"
+              points="284,212 322,218 342,230 345,258 320,265 296,250 284,228"
+              data-state="Jharkhand"
+            />
+            <polygon
+              class="state-path"
+              id="s-br"
+              points="255,220 284,212 284,228 296,250 276,260 255,253 240,237 238,220"
+              data-state="Bihar"
+            />
+            <polygon
+              class="state-path"
+              id="s-wb"
+              points="296,250 320,244 346,255 360,282 354,282 380,292 350,280 310,288 296,310 282,298 278,274 282,258"
+              data-state="West Bengal"
+            />
+            
+            <polygon
+              class="state-path"
+              id="s-sk"
+              points="348,162 366,156 374,170 360,178"
+              data-state="Sikkim"
+            />
+            <polygon
+              class="state-path"
+              id="s-ne"
+              points="350,120 418,108 450,132 455,172 440,205 410,220 380,215 360,194 348,164"
+              data-state="Northeast India"
+            />
+
+            <g opacity=".8">
+              <circle
+                cx="185"
+                cy="128"
+                r="3.5"
+                fill="var(--saffron)"
+                filter="url(#glow)"
+              >
+                <animate
+                  attributeName="r"
+                  values="3.5;5.5;3.5"
+                  dur="2s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+              <circle
+                cx="148"
+                cy="368"
+                r="3.5"
+                fill="var(--teal)"
+                filter="url(#glow)"
+              >
+                <animate
+                  attributeName="r"
+                  values="3.5;5.5;3.5"
+                  dur="2.5s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+              <circle
+                cx="210"
+                cy="528"
+                r="3"
+                fill="var(--blue)"
+                filter="url(#glow)"
+              >
+                <animate
+                  attributeName="r"
+                  values="3;5;3"
+                  dur="1.8s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+              <circle
+                cx="362"
+                cy="268"
+                r="3"
+                fill="var(--purple)"
+                filter="url(#glow)"
+              >
+                <animate
+                  attributeName="r"
+                  values="3;5;3"
+                  dur="2.2s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+              <circle
+                cx="234"
+                cy="310"
+                r="3"
+                fill="var(--green)"
+                filter="url(#glow)"
+              >
+                <animate
+                  attributeName="r"
+                  values="3;5;3"
+                  dur="1.6s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+            </g>
+
+            <text
+              x="192"
+              y="123"
+              fill="rgba(255,255,255,.5)"
+              font-size="7.5"
+              font-family="Inter"
+              text-anchor="middle"
+            >
+              Delhi
+            </text>
+            <text
+              x="142"
+              y="363"
+              fill="rgba(255,255,255,.5)"
+              font-size="7.5"
+              font-family="Inter"
+              text-anchor="middle"
+            >
+              Mumbai
+            </text>
+            <text
+              x="216"
+              y="523"
+              fill="rgba(255,255,255,.5)"
+              font-size="7.5"
+              font-family="Inter"
+              text-anchor="middle"
+            >
+              Chennai
+            </text>
+            <text
+              x="370"
+              y="263"
+              fill="rgba(255,255,255,.5)"
+              font-size="7.5"
+              font-family="Inter"
+              text-anchor="middle"
+            >
+              Kolkata
+            </text>
+            <text
+              x="240"
+              y="305"
+              fill="rgba(255,255,255,.5)"
+              font-size="7.5"
+              font-family="Inter"
+              text-anchor="middle"
+            >
+              Hyd
+            </text>
+          </svg>
+        </div>
+        <div
+          style="
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 8px;
+          "
+        >
+          👆 Click any state to get AI-powered fitness insights
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="insight-card">
+          <div class="ic-header">
+            <div class="ic-icon">🤖</div>
+            <div>
+              <div class="ic-title">AI State Intelligence</div>
+              <div class="ic-sub" id="ai-state-label">
+                Select a state on the map
+              </div>
+            </div>
+          </div>
+          <div class="ai-output" id="ai-output">
+            <span style="color: var(--muted); font-size: 13px">
+              Click any state on the map and I'll generate real AI-powered
+              fitness insights — trends, predictions, health recommendations,
+              and actionable data for that region. 🗺️
+            </span>
+          </div>
+          <div class="ai-prompt-row">
+            <input
+              class="ai-input"
+              id="ai-input"
+              placeholder="Ask about the selected state..."
+              disabled
+            />
+            <button
+              class="ai-send"
+              id="ai-send"
+              onclick="sendAIQuery()"
+              disabled
+            >
+              Ask AI
+            </button>
+          </div>
+        </div>
+
+        <div class="state-card" id="state-data-card">
+          <div class="sc-state-name" id="sc-name">Select a State</div>
+          <div class="sc-rank" id="sc-rank">Click any state on the map →</div>
+          <div class="sc-metrics" id="sc-metrics">
+            <div class="sc-metric">
+              <div class="sc-metric-val" style="color: var(--saffron)">—</div>
+              <div class="sc-metric-label">Daily Runners</div>
+            </div>
+            <div class="sc-metric">
+              <div class="sc-metric-val" style="color: var(--teal)">—</div>
+              <div class="sc-metric-label">Avg Daily Steps</div>
+            </div>
+            <div class="sc-metric">
+              <div class="sc-metric-val" style="color: var(--blue)">—</div>
+              <div class="sc-metric-label">Marathon Events</div>
+            </div>
+            <div class="sc-metric">
+              <div class="sc-metric-val" style="color: var(--green)">—</div>
+              <div class="sc-metric-label">YoY Growth</div>
+            </div>
+          </div>
+          <div class="fitness-bar">
+            <div class="fb-label">
+              <span>Fitness Score</span>
+              <span id="fb-val" style="color: var(--teal)">—</span>
+            </div>
+            <div class="fb-track">
+              <div class="fb-fill" id="fb-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-section">
+      <div class="chart-card">
+        <div class="cc-title">📈 National Participation Trend</div>
+        <div class="cc-sub">Monthly runners registered (2025, in lakhs)</div>
+        <canvas id="lineChart" height="160"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="cc-title">🏆 Top States Ranking</div>
+        <div class="cc-sub">Fitness score by state (top 8)</div>
+        <canvas id="barChart" height="160"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="cc-title">🔮 AI Growth Predictions</div>
+        <div class="cc-sub">States predicted to grow most in 2026</div>
+        <div class="pred-list" id="pred-list"></div>
+      </div>
+    </div>
+  </body>
+  <script src="script.js"></script>
+</html>

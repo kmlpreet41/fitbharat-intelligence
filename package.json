@@ -1,0 +1,17 @@
+{
+  "name": "fitbharat",
+  "version": "1.0.0",
+  "description": "India Run Intelligence Map - AI-powered fitness insights (Vibe Coding project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
